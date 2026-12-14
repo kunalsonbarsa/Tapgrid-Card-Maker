@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TapGrid Card Maker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f5;color:#17212f;font:16px/1.45 system-ui,sans-serif}
+main{max-width:440px;margin:0 auto;padding:20px 16px 40px}
+h1{margin:0;font-size:24px}p{color:#5b6778;margin:4px 0 16px;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+input,select{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #cbd3dd;border-radius:10px;font:16px system-ui;background:#fff;color:#17212f;min-height:46px}
+input[type=color]{padding:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#12355b;color:#fff;font:700 17px system-ui;cursor:pointer}
+#msg{font-weight:600;font-size:14px;color:#a32626;overflow-wrap:anywhere}
+#msg.ok{color:#146c38}
+</style></head><body><main>
+<h1>TapGrid Card Maker</h1>
+<p>Details bharo aur link copy karo. * wale zaroori hain.</p>
+<form id="f" novalidate>
+<label>Dukaan ka naam *<input id="name"></label>
+<label>Category<input id="category" placeholder="Gym, Salon, Mobile Store"></label>
+<label>Pata<input id="address"></label>
+<label>Call number * (10 digit)<input id="phone" type="tel"></label>
+<label>WhatsApp number (alag ho to)<input id="whatsapp" type="tel"></label>
+<label>Instagram username<input id="instagram" autocapitalize="off"></label>
+<label>Google review link<input id="review" type="url" placeholder="https://..."></label>
+<div class="two"><label>Khulne ka samay<input id="o1" type="time"></label><label>Band hone ka samay<input id="c1" type="time"></label></div>
+<div class="two"><label>Doosri shift shuru<input id="o2" type="time"></label><label>Doosri shift khatam<input id="c2" type="time"></label></div>
+<label>Chhutti ka din<select id="off"><option value="">Koi nahi</option></select></label>
+<div class="two"><label>Upar ka rang<input id="main" type="color" value="#12355b"></label><label>Button ka rang<input id="button" type="color" value="#1a5fd0"></label></div>
+<button type="submit">Link banayein</button>
+<p id="msg" role="status"></p>
+</form>
+<div id="out" hidden><label>Is shop ka link<input id="link" readonly></label>
+<button type="button" id="copy">Link copy karein</button><p><a id="see" target="_blank">Card dekhein</a></p></div></main>
+<script>
+var TEMPLATE="\u003c!doctype html>\n\u003chtml lang=\"hi-Latn\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003ctitle>TapGrid Card\u003c/title>\n\u003cmeta name=\"theme-color\" content=\"#12355b\">\n\u003cstyle>\n/* ===== RANG YAHAN BADLEIN ===== */\n:root{\n  --main:#12355b;      /* upar ki patti aur logo */\n  --button:#1a5fd0;    /* Google review button */\n  --bg:#eef1f5;        /* page ke peeche */\n  --card:#ffffff;      /* dabbe */\n  --ink:#17212f;       /* text */\n  --muted:#5b6778;     /* halka text */\n  --line:#dde3ea;\n}\n/* ============================== */\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,\"Segoe UI\",sans-serif}\nmain{max-width:440px;margin:0 auto;padding:0 16px 28px}\nheader{margin:0 -16px;padding:32px 20px 24px;background:var(--main);color:#fff;text-align:center;border-radius:0 0 24px 24px}\n.logo{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:#fff;color:var(--main);display:grid;place-items:center;font-size:28px;font-weight:800;overflow:hidden}\n.logo img{width:100%;height:100%;object-fit:cover}\nh1{margin:0;font-size:24px;line-height:1.2;overflow-wrap:anywhere}\n.cat{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;opacity:.8}\n.info{color:var(--muted);font-size:14px;margin:16px 0 0;text-align:center}\n.center{text-align:center}\n.status{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;background:#dcf3e4;color:#146c38}\n.status.off{background:#fbe3e3;color:#a32626}\na{color:inherit;text-decoration:none}\n.review{display:block;margin:18px 0 14px;padding:20px 16px;border-radius:18px;background:var(--button);color:#fff;text-align:center}\n.review .s{font-size:28px;letter-spacing:6px;color:#ffd257}\n.review b{display:block;font-size:19px;margin:4px 0}\n.review small{font-size:13px;opacity:.9}\n.row{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}\n.ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center}\n.ic svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.row div{flex:1;min-width:0}\n.row b{display:block}\n.row small{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.go{color:var(--muted);font-size:22px}\na:focus-visible{outline:3px solid #f2a900;outline-offset:2px}\nfooter{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}\nfooter a{color:var(--button);font-weight:700}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cmain id=\"app\">\u003c/main>\n\u003cscript>\nvar BRAND = \"tapgrid.in\";\n\nvar ICON = {\n  ig:'\u003crect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/>\u003ccircle cx=\"12\" cy=\"12\" r=\"4\"/>\u003cpath d=\"M17.5 6.5h.01\"/>',\n  wa:'\u003cpath d=\"M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z\"/>\u003cpath d=\"M9 9c0 3.5 2.5 6 6 6\"/>',\n  call:'\u003cpath d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z\"/>',\n};\nfunction esc(t){return String(t||\"\").replace(/[&\u003c>\"]/g,function(c){return{\"&\":\"&amp;\",\"\u003c\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\"}[c]})}\nfunction row(href,icon,color,title,sub){\n  return '\u003ca class=\"row\" href=\"'+esc(href)+'\"'+(href.indexOf(\"tel:\")?' target=\"_blank\" rel=\"noopener\"':'')+'>\u003cspan class=\"ic\" style=\"background:'+color+'\">\u003csvg viewBox=\"0 0 24 24\">'+ICON[icon]+'\u003c/svg>\u003c/span>\u003cdiv>\u003cb>'+title+'\u003c/b>\u003csmall>'+esc(sub)+'\u003c/small>\u003c/div>\u003cspan class=\"go\">\u203a\u003c/span>\u003c/a>';\n}\nfunction pretty(p){var d=String(p).replace(/\\D/g,\"\").slice(-10);return \"+91 \"+d.slice(0,5)+\" \"+d.slice(5)}\nfunction isOpen(s){\n  var n=new Date(Date.now()+19800000), day=n.getUTCDay(), m=n.getUTCHours()*60+n.getUTCMinutes();\n  function mins(t){var p=t.split(\":\");return p[0]*60+ +p[1]}\n  return (s.closedDays||[]).indexOf(day)\u003c0 && (s.timing||[]).some(function(x){var a=mins(x[0]),b=mins(x[1]);return a\u003cb?m>=a&&m\u003cb:m>=a||m\u003cb});\n}\nvar s=__DATA__, app=document.getElementById(\"app\");\nfunction ink(c){var n=parseInt(c.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>160?\"#111111\":\"#ffffff\"}\n{\n  var root=document.documentElement.style;\n  root.setProperty(\"--main\",s.main);root.setProperty(\"--button\",s.button);\n  var css=document.createElement(\"style\");\n  css.textContent=\"header{color:\"+ink(s.main)+\"}.review{color:\"+ink(s.button)+\"}.review .s{color:\"+(ink(s.button)===\"#ffffff\"?\"#ffd257\":\"#111111\")+\"}footer a{color:var(--ink)}\";\n  document.head.appendChild(css);\n  document.querySelector('meta[name=\"theme-color\"]').content=s.main;\n  document.title=s.name;\n  var initials=String(s.name||\"?\").trim().split(/\\s+/).slice(0,2).map(function(w){return w[0]}).join(\"\");\n  app.innerHTML=\n   '\u003cheader>\u003cdiv class=\"logo\">'+esc(initials)+'\u003c/div>\u003cdiv>\u003ch1>'+esc(s.name)+'\u003c/h1>\u003cdiv class=\"cat\">'+esc(s.category)+'\u003c/div>\u003c/div>\u003c/header>'+\n   '\u003cp class=\"info\">'+esc(s.address)+(s.timingText?'\u003cbr>'+esc(s.timingText):'')+'\u003c/p>'+\n   '\u003cdiv class=\"center\">\u003cspan class=\"status\" id=\"st\">\u003c/span>\u003c/div>'+\n   (s.review?'\u003ca class=\"review\" href=\"'+esc(s.review)+'\" target=\"_blank\" rel=\"noopener\">\u003cdiv class=\"s\">\u2605\u2605\u2605\u2605\u2605\u003c/div>\u003cb>Google par review dein \u2192\u003c/b>\u003csmall>Aapka anubhav hamare liye zaroori hai\u003c/small>\u003c/a>':'\u003cp>\u003c/p>')+\n   (s.whatsapp?row(\"https://wa.me/\"+s.whatsapp,\"wa\",\"#1faa59\",\"WhatsApp par baat karein\",pretty(s.whatsapp)):\"\")+\n   (s.phone?row(\"tel:+91\"+s.phone,\"call\",\"#4c6fff\",\"Seedha call karein\",pretty(s.phone)):\"\")+\n   (s.instagram?row(\"https://instagram.com/\"+s.instagram,\"ig\",\"#d6337c\",\"Instagram par follow karein\",\"@\"+s.instagram):\"\")+\n   '\u003cfooter>Tap card by \u003ca href=\"https://instagram.com/'+BRAND+'\" target=\"_blank\" rel=\"noopener\">@'+BRAND+'\u003c/a>\u003c/footer>';\n  if(s.logo){var im=new Image();im.alt=\"\";im.onload=function(){var l=document.querySelector(\".logo\");l.textContent=\"\";l.appendChild(im)};im.src=s.logo;}\n  var st=document.getElementById(\"st\");\n  var update=function(){var o=isOpen(s);st.className=\"status\"+(o?\"\":\" off\");st.textContent=o?\"\u25cf Abhi khula hai\":\"\u25cf Abhi band hai\";st.hidden=!(s.timing&&s.timing.length)};\n  update();setInterval(update,30000);\n}\n\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+var DAYS=["Ravivar","Somvar","Mangalvar","Budhvar","Guruvar","Shukravar","Shanivar"];
+function $(i){return document.getElementById(i)}
+function v(i){return $(i).value.trim()}
+DAYS.forEach(function(d,i){$("off").add(new Option(d,i))});
+function say(t,ok){$("msg").textContent=t;$("msg").className=ok?"ok":""}
+function ten(t){var d=t.replace(/\D/g,"");if(d.length===12&&d.slice(0,2)==="91")d=d.slice(2);if(d.length===11&&d[0]==="0")d=d.slice(1);return d.length===10?d:""}
+function time(t){var p=t.split(":"),h=+p[0];return (h%12||12)+(p[1]==="00"?"":":"+p[1])+" "+(h<12?"AM":"PM")}
+$("f").onsubmit=function(ev){
+  ev.preventDefault();
+  var name=v("name"),phone=ten(v("phone")),wa=v("whatsapp")?ten(v("whatsapp")):phone,review=v("review");
+  if(!name)return say("Dukaan ka naam likhein.");
+  if(!phone)return say("Call number 10 digit ka likhein.");
+  if(!wa)return say("WhatsApp number 10 digit ka likhein.");
+  if(review&&!/^https:\/\/\S+$/i.test(review))return say("Review link https:// se shuru hona chahiye.");
+  var timing=[];
+  for(var k=1;k<=2;k++){
+    var o=v("o"+k),c=v("c"+k);
+    if(!o!==!c)return say("Samay mein shuru aur khatam dono bharein.");
+    if(o)timing.push([o,c]);
+  }
+  var ig=v("instagram").replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/[\/?#].*$/,"");
+  if(ig&&!/^[\w.]+$/.test(ig))return say("Instagram username bina space ke likhein.");
+  var off=v("off"),text=timing.map(function(t){return time(t[0])+" – "+time(t[1])}).join(", ");
+  if(text)text+=off===""?" · Roz":" · "+DAYS[off]+" band";
+  var q=new URLSearchParams(),data={n:name,c:v("category"),a:v("address"),p:phone,w:wa===phone?"":wa,i:ig,r:review,
+    t:timing.map(function(t){return t.join("-")}).join(","),o:off,m:v("main").slice(1),b:v("button").slice(1)};
+  if(data.m==="12355b")data.m="";if(data.b==="1a5fd0")data.b="";
+  for(var key in data)if(data[key]!=="")q.set(key,data[key]);
+  if(!/^https?:/.test(location.protocol))return say("Link banane ke liye pehle ye file online daalein, phir online wala page kholein.");
+  var link=location.href.split("#")[0]+"#"+q.toString();
+  $("link").value=link;$("see").href=link;$("out").hidden=false;
+  say("Link ban gaya ("+link.length+" akshar).",true);$("out").scrollIntoView();
+};
+$("copy").onclick=function(){
+  function manual(){$("link").select();say(document.execCommand("copy")?"Link copy ho gaya.":"Link dabaye rakhkar copy karein.",true)}
+  if(navigator.clipboard)navigator.clipboard.writeText($("link").value).then(function(){say("Link copy ho gaya.",true)},manual);else manual();
+};
+window.onhashchange=function(){location.reload()};
+window.onload=function(){setTimeout(function(){
+  var q=new URLSearchParams(location.hash.slice(1));
+  if(!q.get("n"))return;
+  function g(k){return q.get(k)||""}
+  function col(x,d){return /^[0-9a-f]{6}$/i.test(x)?"#"+x:d}
+  var phone=ten(g("p")),wa=ten(g("w"))||phone,off=/^[0-6]$/.test(g("o"))?g("o"):"";
+  var timing=g("t").split(",").filter(function(x){return /^\d\d:\d\d-\d\d:\d\d$/.test(x)}).map(function(x){return x.split("-")});
+  var text=timing.map(function(t){return time(t[0])+" – "+time(t[1])}).join(", ");
+  if(text)text+=off===""?" · Roz":" · "+DAYS[off]+" band";
+  var d={name:g("n"),category:g("c"),logo:"",address:g("a"),phone:phone,whatsapp:wa?"91"+wa:"",
+    instagram:/^[\w.]+$/.test(g("i"))?g("i"):"",review:/^https:\/\//i.test(g("r"))?g("r"):"",
+    timing:timing,closedDays:off===""?[]:[+off],timingText:text,main:col(g("m"),"#12355b"),button:col(g("b"),"#1a5fd0")};
+  var json=JSON.stringify(d).replace(/</g,"\\u003c");
+  document.open();document.write(TEMPLATE.replace("__DATA__",function(){return json}));document.close();
+},0)};
+</script></body></html>
